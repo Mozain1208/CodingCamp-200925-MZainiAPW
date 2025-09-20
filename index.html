@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-200 min-h-screen flex flex-col items-center p-8">
+  
+  <div class="text-center mb-8">
+
+    <h1 class="text-4xl font-bold text-primary mb-2">To Do List</h1>
+  </div>
+
+  <form class="bg-white shadow-xl rounded-xl p-6 w-full max-w-md mb-8 transition-all hover:shadow-2xl">
+    <div class="mb-4">
+      <label for="todo" class="block font-medium text-gray-700 mb-1">Task Name</label>
+      <div class="relative">
+        <i class="fas fa-tasks absolute left-3 top-3 py-1 text-gray-400"></i>
+        <input type="text" id="todo" name="todo" placeholder="To Do?"
+          class="w-full pl-10 mt-1 p-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+      </div>
+    </div>
+
+    <div class="mb-4">
+  <label for="date" class="block font-medium text-gray-700 mb-1">Due Date</label>
+  <div class="relative">
+    <i class="fas fa-calendar-day absolute left-3 top-3 py-1 text-gray-400"></i>
+    <input type="date" id="date" name="date"
+      class="w-full pl-10 mt-1 p-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+  </div>
+</div>
+
+
+
+    <div class="flex gap-3">
+      <button type="button" id="addBtn"
+        class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg transition-all shadow hover:shadow-md">
+        <i class="fas fa-plus"></i>
+        Add Task
+      </button>
+      <button type="button" id="filterBtn"
+        class="flex items-center gap-2 bg-secondary hover:bg-secondary/90 text-white px-4 py-2 rounded-lg transition-all shadow hover:shadow-md">
+        <i class="fas fa-filter"></i>
+        Filter
+      </button>
+      <button type="button" id="deleteAllBtn"
+        class="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all shadow hover:shadow-md ml-auto">
+        <i class="fas fa-trash-alt"></i>
+        Delete All
+      </button>
+    </div>
+
+  </form>
+
+  <div class="w-full max-w-2xl">
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200">
+     
+        <thead class="bg-primary">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Task</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Due Date</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-right text-xs font-medium text-white uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="todoList" class="bg-white divide-y divide-gray-200">
+            <tr id="emptyState">
+      <td colspan="4" class="p-8 text-center text-gray-500">
+        <i class="fas fa-clipboard-list text-4xl mb-4 text-gray-300"></i>
+        <p class="text-lg">No tasks yet. Add your first task!</p>
+      </td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
